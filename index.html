@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ниша — живые звуковые комнаты для фокуса и сна</title>
+<meta name="description" content="Дождь, камин, прибой и ночной поезд, которые синтезируются прямо в браузере и никогда не повторяются. Без регистрации, без рекламы, работает офлайн.">
+<meta name="theme-color" content="#F1EBE0">
+<meta property="og:title" content="Ниша — комната, в которой думается">
+<meta property="og:description" content="Живые звуковые пейзажи для учёбы, работы и сна. Ни одного аудиофайла — каждый звук считается на твоём устройстве.">
+<meta property="og:image" content="https://strimsnaener-cpu.github.io/nisha/og.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="fonts/literata-cyrillic-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="./" aria-label="Ниша — на главную">
+      <svg viewBox="0 0 22 28" aria-hidden="true"><path d="M0 28V11a11 11 0 0 1 22 0v17h-5V11a6 6 0 0 0-12 0v17z" fill="currentColor"/></svg>
+      <b>ниша</b>
+    </a>
+    <nav class="nav">
+      <a href="#rooms">Комнаты</a>
+      <a href="#how">Как это работает</a>
+      <a href="#price">Цена</a>
+      <a class="btn" href="app.html">Открыть Нишу <span class="arrow">→</span></a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">звуковые комнаты для фокуса</span>
+        <h1>Найди свою <em>нишу</em> в&nbsp;шуме.</h1>
+        <p class="lead">Дождь за окном, камин, прибой, ночной поезд. Ниша не включает записи — она синтезирует каждую каплю и каждую волну прямо сейчас, поэтому звук никогда не идёт по кругу и не надоедает.</p>
+        <div class="cta">
+          <a class="btn" href="app.html">Войти в комнату <span class="arrow">→</span></a>
+          <button class="btn ghost" id="heroListen" type="button">Послушать здесь</button>
+        </div>
+        <ul class="facts">
+          <li><b>6</b>комнат и 11 слоёв</li>
+          <li><b>0&nbsp;МБ</b>аудио загружается</li>
+          <li><b>∞</b>без повторов</li>
+          <li><b>0</b>регистраций</li>
+        </ul>
+      </div>
+      <div class="stage" id="stage">
+        <div class="stage-art">
+        <div class="arch-frame"><div class="arch"><canvas id="heroCanvas" aria-label="Живая картинка комнаты"></canvas></div></div>
+        <button class="play" id="heroPlay" type="button" aria-label="Включить звук">
+          <svg class="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg>
+          <svg class="i-pause" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z" fill="currentColor"/></svg>
+        </button>
+        </div>
+        <div class="stage-rooms" id="heroRooms"></div>
+        <div class="stage-cap" id="heroCap"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-row">
+      <span>дождь у окна</span><span>камин</span><span>утренний лес</span><span>прибой</span><span>ночной поезд</span><span>летняя ночь</span>
+      <span>дождь у окна</span><span>камин</span><span>утренний лес</span><span>прибой</span><span>ночной поезд</span><span>летняя ночь</span>
+    </div>
+  </div>
+
+  <section id="rooms">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div><span class="eyebrow">комнаты</span><h2>Шесть комнат. <em>Каждая</em> — живая.</h2></div>
+        <p>Наведи на нишу и нажми — комната зазвучит прямо на этой странице. Картинка отвечает звуку: молния вспыхивает вместе с громом, птица пролетает, когда поёт.</p>
+      </div>
+      <div class="rooms" id="roomGrid"></div>
+    </div>
+  </section>
+
+  <section class="how" id="how">
+    <div class="wrap">
+      <div class="how-grid">
+        <div class="reveal">
+          <span class="eyebrow">как это работает</span>
+          <h2 class="big">Здесь нет ни одного <em>аудио­файла</em>.</h2>
+          <p>Обычные приложения крутят одну и ту же запись на 10 минут — мозг быстро замечает повтор и начинает отвлекаться. Ниша собирает звук из шума и простых волн в реальном времени: каждая капля получает свою высоту, громкость и место в пространстве.</p>
+          <p>Поэтому всё весит меньше одной фотографии, открывается мгновенно и работает без интернета.</p>
+        </div>
+        <div class="scope reveal">
+          <canvas id="scope" aria-label="Звуковая волна в реальном времени"></canvas>
+          <div class="scope-bar">
+            <span class="counter" id="counter">Нажми — и увидишь, как рождается звук</span>
+            <button class="btn" id="scopeBtn" type="button">Включить</button>
+          </div>
+        </div>
+      </div>
+      <div class="points">
+        <div class="reveal"><b>i.</b><h3>Никогда не повторяется</h3><p>Гроза каждый раз гремит по-новому, птицы поют разные фразы. Слушать можно часами.</p></div>
+        <div class="reveal"><b>ii.</b><h3>Ты — дирижёр</h3><p>Каждый слой на своём ползунке. Добавь гром в поезд или сверчков к прибою — и поделись миксом ссылкой.</p></div>
+        <div class="reveal"><b>iii.</b><h3>Таймер, который не кричит</h3><p>Фокус-сессии с мягким колоколом и таймер сна, который плавно гасит звук, пока ты засыпаешь.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="for">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div><span class="eyebrow">для кого</span><h2>Для головы, которой <em>шумно</em>.</h2></div>
+        <p>Ровный природный шум маскирует разговоры за стеной, уведомления и собственные мысли по кругу. Вот с чего начать.</p>
+      </div>
+      <div class="uses">
+        <article class="use reveal">
+          <svg class="ico" viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 34V14l15-6 15 6v20"/><path d="M8 34h30M16 34V20h14v14"/></svg>
+          <h3>Учёба</h3>
+          <p>Домашка, сессия, подготовка к экзамену. Сессии по 25 минут с перерывами — мозг устаёт медленнее.</p>
+          <span class="room-link">Начни с: <a href="app.html#r=forest">Утренний лес</a></span>
+        </article>
+        <article class="use reveal">
+          <svg class="ico" viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="7" y="11" width="32" height="20" rx="2"/><path d="M4 35h38"/></svg>
+          <h3>Работа</h3>
+          <p>Код, тексты, дизайн. Дождь закрывает офисный шум лучше наушников с тишиной.</p>
+          <span class="room-link">Начни с: <a href="app.html#r=rain">Дождь у окна</a></span>
+        </article>
+        <article class="use reveal">
+          <svg class="ico" viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M31 8a14 14 0 1 0 8 25A16 16 0 0 1 31 8z"/></svg>
+          <h3>Сон</h3>
+          <p>Выбери 30 или 60 минут — звук сам растает, телефон можно не трогать.</p>
+          <span class="room-link">Начни с: <a href="app.html#r=train">Ночной поезд</a></span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="price" style="padding-top:40px">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div><span class="eyebrow">цена</span><h2>Главное — <em>бесплатно</em>. Навсегда.</h2></div>
+        <p>Мы не показываем рекламу и не просим почту. Бесплатная Ниша — это не пробник, а полноценный инструмент. Плюс — для тех, кто хочет больше комнат и поддержать проект.</p>
+      </div>
+      <div class="plans">
+        <div class="plan reveal">
+          <h3>Ниша</h3>
+          <div class="price">0 ₴<small>навсегда</small></div>
+          <ul>
+            <li>Все 6 комнат и 11 звуковых слоёв</li>
+            <li>Микшер: собирай свои сочетания</li>
+            <li>Фокус-таймер и таймер сна</li>
+            <li>Микс по ссылке — поделиться с другом</li>
+            <li>Ставится как приложение, работает офлайн</li>
+          </ul>
+          <a class="btn" href="app.html">Открыть <span class="arrow">→</span></a>
+        </div>
+        <div class="plan dark reveal">
+          <h3>Ниша Плюс <span class="badge">готовится</span></h3>
+          <div class="price">99 ₴<small>один раз, без подписки</small></div>
+          <ul>
+            <li>12 новых комнат: библиотека, метро, горы, кофейня</li>
+            <li>Библиотека своих миксов</li>
+            <li>Статистика фокуса по дням</li>
+            <li>Виджет на рабочий стол телефона</li>
+          </ul>
+          <button class="btn" type="button" disabled>Скоро</button>
+          <p class="note">Все, кто пользуется Нишей до запуска Плюса, получат его бесплатно.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:40px">
+    <div class="wrap">
+      <div class="sec-head reveal" style="margin-bottom:30px">
+        <div><span class="eyebrow">вопросы</span><h2>Коротко о важном</h2></div>
+      </div>
+      <div class="faq reveal">
+        <details><summary>Это правда бесплатно? В чём подвох?</summary><p>Подвоха нет. Звук считается на твоём устройстве, поэтому у нас нет серверов, которые стоят денег за каждого слушателя. Зарабатывать будем на Плюсе — дополнительных комнатах для тех, кто захочет.</p></details>
+        <details><summary>Почему не нужна регистрация?</summary><p>Потому что нам не нужны твои данные. Настройки хранятся в браузере на твоём устройстве. Ниша не собирает аналитику и не ставит рекламные трекеры.</p></details>
+        <details><summary>Работает без интернета?</summary><p>Да. Открой Нишу один раз — и она сохранится. В Chrome и Edge нажми «Установить» в адресной строке, на iPhone — «Поделиться → На экран “Домой”». Дальше она запускается как обычное приложение, даже в самолёте.</p></details>
+        <details><summary>Почему звук не повторяется?</summary><p>Каждая капля дождя, треск полена и трель птицы — отдельное событие со случайной высотой, громкостью и местом в стерео. Сочетание никогда не совпадает, поэтому у мозга нет «петли», за которую он бы цеплялся.</p></details>
+        <details><summary>Можно ли слушать с выключенным экраном?</summary><p>На компьютере — да, вкладка играет в фоне. На телефоне зависит от браузера: в установленной версии Ниша обычно продолжает играть, но некоторые телефоны усыпляют браузер ради экономии батареи.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="wrap">
+      <div class="door reveal"><div class="arch"></div></div>
+      <h2 class="reveal">Дверь открыта.</h2>
+      <a class="btn reveal" href="app.html">Войти в Нишу <span class="arrow">→</span></a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Ниша, 2026. Звук рождается на твоём устройстве — мы ничего не собираем.</span>
+    <span><a href="app.html">Приложение</a> · <a href="https://github.com/strimsnaener-cpu/nisha">Исходный код</a></span>
+  </div>
+</footer>
+
+<script type="module" src="js/landing.js"></script>
+</body>
+</html>
